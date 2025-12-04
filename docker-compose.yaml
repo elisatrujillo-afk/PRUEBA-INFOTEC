@@ -1,0 +1,16 @@
+services:
+  postgres:
+    build: .   # Construir contenedor usando Dockerfile en el directorio actual
+    container_name: ContDBpractMod3
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: Admin
+      POSTGRES_PASSWORD: p4ssw0rdDB
+      POSTGRES_DB: credenciales
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+    driver: local
